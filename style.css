@@ -22,6 +22,7 @@
 * { box-sizing: border-box; }
 
 body {
+  overflow-x: clip;
   margin: 0;
   font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: var(--text);
@@ -101,3 +102,71 @@ footer {
 }
 
 footer p { margin: 0 0 4px; }
+
+.badge { margin: 20px 0 28px; }
+.badge img { display: block; height: 40px; width: auto; }
+
+/* Screenshot strip: stays inside the text column, scrolls sideways */
+.gallery { position: relative; margin: 0 0 32px; }
+
+.shots {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.shots::-webkit-scrollbar { display: none; }
+
+.shots img {
+  flex: none;
+  width: 200px;
+  height: auto;
+  border-radius: 16px;
+  scroll-snap-align: start;
+}
+
+.shots.watch img { width: 148px; }
+
+/* Soft edge where more images wait */
+.gallery.more-right .shots { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+.gallery.more-left .shots { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); }
+.gallery.more-left.more-right .shots { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+
+.paddles {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.paddles[hidden] { display: none; }
+
+.paddles button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  font: 24px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  padding: 0 0 3px;
+  cursor: pointer;
+}
+
+.paddles button:disabled { opacity: 0.35; cursor: default; }
+
+/* On phones the strip runs to the screen edges, like in the App Store; swiping, no arrows */
+@media (max-width: 719px) {
+  .shots { margin: 0 -20px; padding: 0 20px; scroll-padding: 0 20px; }
+  .shots img { width: 230px; }
+  .shots.watch img { width: 170px; }
+  .gallery.more-right .shots, .gallery.more-left .shots { -webkit-mask-image: none; mask-image: none; }
+  .paddles { display: none !important; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .shots img { outline: 1px solid var(--border); outline-offset: -1px; }
+}
