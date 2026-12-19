@@ -21,6 +21,8 @@ sed -i '' \
 grep -n '{{' *.html   # must print nothing
 ```
 
+Start page images: `img/iphone/01–09.webp` and `img/watch/w01–w06.webp` are the English App Store images (iPhone 6.9", watch), scaled to 600 px wide WebP. When the store images change, export them again. `img/app-store-badge.svg` is Apple's official badge; don't change it. App Store ID: 6844713575 (badge link and Smart App Banner in `index.html`).
+
 Optional: a phone number in `impressum.html` under "Kontakt" (`<br>Telefon: …`).
 
 Hosting: GitHub Pages from this folder as the public repo `andreaseri/gymming` (Settings › Pages › Deploy from branch `main`, folder `/`).
